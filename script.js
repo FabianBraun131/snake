@@ -106,12 +106,14 @@ function getSpeed() {
 function step() {
   direction = queuedDirection;
   const head = snake[0];
-  const next = { x: head.x + direction.x, y: head.y + direction.y };
+  const next = {
+    x: (head.x + direction.x + tiles) % tiles,
+    y: (head.y + direction.y + tiles) % tiles
+  };
 
-  const hitWall = next.x < 0 || next.y < 0 || next.x >= tiles || next.y >= tiles;
   const hitSelf = snake.some((segment) => segment.x === next.x && segment.y === next.y);
 
-  if (hitWall || hitSelf) {
+  if (hitSelf) {
     gameOver = true;
     setStatus("Game over. Press Restart to play again.");
     draw();

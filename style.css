@@ -51,7 +51,7 @@ h1 {
 
 #game {
   width: 100%;
-  max-width: 480px;
+  max-width: 360px;
   border: 2px solid #374151;
   border-radius: 10px;
   background: #0b1220;
